@@ -1,4 +1,5 @@
 const MOBILE_MAX_WIDTH = 767;
+const TABLET_MAX_WIDTH = 991;
 
 // ====== MOBILE CONFIGURATION VALUES ======
 const mobileConfig = {
@@ -394,91 +395,53 @@ function shouldRunAnimation() {
   return window.innerWidth >= MINIMUM_WIDTH;
 }
 
+// Helper function to get responsive value based on screen width
+function getResponsiveValue(desktop, tablet, mobile) {
+  const w = window.innerWidth;
+  if (w >= 1024) return desktop;
+  if (w >= 768) return tablet;
+  return mobile;
+}
+
 // ====== CONFIGURATION VALUES ======
-// You can easily adjust these values based on screen size
+// Desktop (>= 1024), Tablet (768-1023), Mobile (< 768)
 
 const config = {
   // Branch 1 configuration
   branch1: {
-    upBeforeRight:
-      window.innerWidth >= 1024 ? 150 : window.innerWidth >= 768 ? 100 : 40,
-    rightDistance:
-      window.innerWidth >= 1024 ? 75 : window.innerWidth >= 768 ? 25 : 40,
-    aboveNode1:
-      window.innerWidth >= 1024 ? 100 : window.innerWidth >= 768 ? 50 : 60,
-    node2BranchOffset:
-      window.innerWidth >= 1024 ? 75 : window.innerWidth >= 768 ? 30 : 40,
-    animationSpeed:
-      window.innerWidth >= 1024
-        ? "top -5%"
-        : window.innerWidth >= 768
-        ? "top 0%"
-        : "top 5%",
+    upBeforeRight: getResponsiveValue(150, 80, 40),
+    rightDistance: getResponsiveValue(75, 40, 40),
+    aboveNode1: getResponsiveValue(100, 60, 60),
+    node2BranchOffset: getResponsiveValue(75, 40, 40),
+    animationSpeed: getResponsiveValue("top -5%", "top 5%", "top 5%"),
   },
   // Branch 2 configuration
   branch2: {
-    animationSpeed:
-      window.innerWidth >= 1024
-        ? "top 40%"
-        : window.innerWidth >= 768
-        ? "top 40%"
-        : "top 40%",
+    animationSpeed: getResponsiveValue("top 40%", "top 40%", "top 40%"),
   },
   // Branch 3 configuration
   branch3: {
-    pastNode3:
-      window.innerWidth >= 1024 ? 50 : window.innerWidth >= 768 ? 20 : 30,
-    animationSpeed:
-      window.innerWidth >= 1024
-        ? "top 40%"
-        : window.innerWidth >= 768
-        ? "top 40%"
-        : "top 40%",
+    pastNode3: getResponsiveValue(50, 30, 30),
+    animationSpeed: getResponsiveValue("top 40%", "top 40%", "top 40%"),
   },
   // Branch 4 configuration
   branch4: {
-    aboveNode6:
-      window.innerWidth >= 1024 ? 50 : window.innerWidth >= 768 ? 20 : 30,
-    aboveNode8:
-      window.innerWidth >= 1024 ? 50 : window.innerWidth >= 768 ? 40 : 30,
-    leftOfNode8:
-      window.innerWidth >= 1024 ? 100 : window.innerWidth >= 768 ? 75 : 60,
+    aboveNode6: getResponsiveValue(50, 30, 30),
+    aboveNode8: getResponsiveValue(50, 35, 30),
+    leftOfNode8: getResponsiveValue(100, 60, 60),
   },
   // Inverse branches (6, 7, 8) configuration
   inverse: {
-    node6Start:
-      window.innerWidth >= 1024 ? 70 : window.innerWidth >= 768 ? 70 : 70,
-    node7Stagger:
-      window.innerWidth >= 1024 ? 0.5 : window.innerWidth >= 768 ? 0.5 : 0.5,
-    node8Stagger:
-      window.innerWidth >= 1024 ? 1.0 : window.innerWidth >= 768 ? 1.0 : 1.0,
-    endAt:
-      window.innerWidth >= 1024
-        ? "top 70%"
-        : window.innerWidth >= 768
-        ? "top 70%"
-        : "top 70%",
-    opacityStart:
-      window.innerWidth >= 1024
-        ? "top 90%"
-        : window.innerWidth >= 768
-        ? "top 90%"
-        : "top 90%",
+    node6Start: getResponsiveValue(70, 70, 70),
+    node7Stagger: getResponsiveValue(0.5, 0.5, 0.5),
+    node8Stagger: getResponsiveValue(1.0, 1.0, 1.0),
+    endAt: getResponsiveValue("top 70%", "top 70%", "top 70%"),
+    opacityStart: getResponsiveValue("top 90%", "top 90%", "top 90%"),
   },
   // General opacity configuration
   opacity: {
-    normalStart:
-      window.innerWidth >= 1024
-        ? "top 70%"
-        : window.innerWidth >= 768
-        ? "top 70%"
-        : "top 70%",
-    normalEnd:
-      window.innerWidth >= 1024
-        ? "top 68%"
-        : window.innerWidth >= 768
-        ? "top 68%"
-        : "top 68%",
+    normalStart: getResponsiveValue("top 70%", "top 70%", "top 70%"),
+    normalEnd: getResponsiveValue("top 68%", "top 68%", "top 68%"),
   },
 };
 
